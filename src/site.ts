@@ -12,6 +12,8 @@ export type View = {
   quiz?: { open: boolean; sittings: { id: string; mark: number | null }[] };
   exam?: { open: boolean; best: { mark: number; letter: string; passed: boolean } | null; sittings: number; next: string | null };
   certificate?: Certificate | null;
+  /** every certificate held, the house course's and a member's own courses' (stage 4) */
+  certificates?: Certificate[];
 };
 export type Lesson = { floor: string; subject: string; placard: string; objectives: string[]; intro: string | null; n: string; topic: string;
                        title: string; board: string; book: string;

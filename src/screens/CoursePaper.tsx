@@ -42,6 +42,7 @@ export function CourseResult(p: { marked: CourseMarked; exam: boolean; done: () 
       <Sheet>
         <Text style={{ color: INK, fontSize: 32, fontWeight: "800" }}>{m.mark}</Text>
         <Words>{p.exam ? (m.passed ? "Passed: 80 or better." : "Not yet: 80 passes. Read again and sit it later.") : "The midway quiz: it shows where you are."}</Words>
+        {m.certificate && <Words>Certificate {m.certificate.number}: it is on CERTIFICATES.</Words>}
         {m.unmarked.length > 0 && <Text style={{ color: DIM }}>{m.unmarked.length} short answers could not be marked by the teacher just now, and count as not right.</Text>}
       </Sheet>
       <Button label="BACK TO THE COURSE" onPress={p.done} />

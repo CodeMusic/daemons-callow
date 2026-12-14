@@ -118,7 +118,8 @@ export default function App() {
       page = <Result marked={screen.marked} paper={screen.paper} teacher={view.course.teacher} done={home} />;
       break;
     case "certificates":
-      page = <Certificates certificate={view.certificate ?? null} teacher={view.course.teacher} back={home} />;
+      page = <Certificates certificates={view.certificates ?? (view.certificate ? [view.certificate] : [])} back={home}
+        teacherOf={(name) => mine.find((c) => c.teacher.name === name)?.teacher ?? (name === view.course.teacher.name ? view.course.teacher : { id: view.course.teacher.id, name })} />;
       break;
     case "review":
       page = <Review back={home} />;

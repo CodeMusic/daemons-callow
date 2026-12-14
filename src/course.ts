@@ -1,6 +1,6 @@
 // A course of the member's own (stage 4): the site's /api/school courses, the teacher's words kept there, asked of the hub
 // in the background. What the screens show is worked out here, without React. Every word DRAFT.
-import type { Site } from "./site";
+import type { Certificate, Site } from "./site";
 
 export type CourseLesson = { id: string; title: string; edited: boolean; written: boolean; done: boolean };
 export type CourseModule = { id: string; title: string; edited: boolean; done: boolean; quizAfter: boolean; examAfter: boolean; lessons: CourseLesson[] };
@@ -8,13 +8,14 @@ export type Course = {
   id: string; subject: string; teacher: { id: number; name: string }; asking: boolean; error: string | null; done: boolean;
   modules: CourseModule[]; proposals: { id: string; title: string; module: string }[];
   quiz: { id: string; mark: number | null }[]; exam: { id: string; mark: number | null }[];
+  certificate?: Certificate | null;
 };
 export type BoardLesson = { placard: string; objectives: string[]; board: string[]; book: string[]; spotlight: string; source: boolean;
                             tryit: string; closer: string; predict: string; see: string };
 export type Written = { id: string; title: string; writing: boolean; lesson: BoardLesson | null };
 export type PaperQ = { n: number; kind: "choice"; text: string; choices: string[] } | { n: number; kind: "short"; text: string };
 export type CoursePaper = { id: string; title: string; writing: boolean; questions: PaperQ[] };
-export type CourseMarked = { mark: number; passed: boolean; right: number[]; unmarked: number[]; key: (number | string)[] };
+export type CourseMarked = { mark: number; passed: boolean; right: number[]; unmarked: number[]; key: (number | string)[]; certificate?: Certificate | null };
 export type ChatLine = { who: "learner" | "teacher"; said: string };
 
 const post = <T,>(s: Site, body: Record<string, unknown>) => s.send<T>("POST", "/api/school", body);

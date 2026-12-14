@@ -1,4 +1,4 @@
-// CERTIFICATES: the certificate drawn by code on the house's paper, the teacher's sprite beside it, its number to check.
+// CERTIFICATES: every certificate held, each drawn by code on the house's paper, the teacher's sprite beside it, its number to check.
 import { Text, View } from "react-native";
 import { Daemon, Empty, Sheet } from "@daemons/kit/components";
 import type { Certificate as C } from "../site";
@@ -22,10 +22,12 @@ export function Certificate({ c, teacher }: { c: C; teacher: { id: number; name:
   );
 }
 
-export function Certificates(p: { certificate: C | null; teacher: { id: number; name: string }; back: () => void }) {
+/** every certificate the learner holds: the house course's and their own courses' (stage 4), newest first */
+export function Certificates(p: { certificates: C[]; teacherOf: (name: string) => { id: number; name: string }; back: () => void }) {
+  const all = [...p.certificates].sort((a, b) => b.day.localeCompare(a.day));
   return (
     <Page title="CERTIFICATES" back={p.back}>
-      {p.certificate ? <Certificate c={p.certificate} teacher={p.teacher} />
+      {all.length ? all.map((c) => <Certificate key={c.number} c={c} teacher={p.teacherOf(c.teacher)} />)
         : <Empty here="callow" place="certificates" words="No certificates yet. Pass a final exam at 80 (B-) or better." />}
       <Words dim>A CALLOW SCHOOL certificate is not a real qualification.</Words>
     </Page>
