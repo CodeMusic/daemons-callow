@@ -32,6 +32,8 @@ export class Site {
     else h["x-daebook-visitor"] = this.learner.token;
     return h;
   }
+  /** any of the school's routes (stage 4's course client, src/course.ts) */
+  send<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> { return this.call<T>(method, path, body); }
   private async call<T>(method: "GET" | "POST", path: string, body?: unknown): Promise<T> {
     const r = await this.fetch(this.base.replace(/\/+$/, "") + path, { method, headers: this.headers(body !== undefined), body: body === undefined ? undefined : JSON.stringify(body) });
     const j = (await r.json().catch(() => ({}))) as Record<string, unknown>;

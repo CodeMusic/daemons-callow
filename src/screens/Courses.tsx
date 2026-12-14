@@ -1,12 +1,13 @@
-// COURSES: the house course and where you are in it, A NEW COURSE (members, stage 4; greyed for a visitor), the
+// COURSES: the house course and where you are in it, the member's own courses and A NEW COURSE (stage 4), the
 // certificate, REVIEW, and the MORE DAEMONS APPS row.
+import type { ReactNode } from "react";
 import { Pressable, Text, View } from "react-native";
 import { Daemon, MoreApps, Sheet } from "@daemons/kit/components";
 import { floorRead, nextLesson, type View as V } from "../site";
 import { Button, DIM, INK, Page, Words } from "./ui";
 
 export function Courses(p: { view: V; who: string; member: boolean; open: (to: { floor?: string; lesson?: string; paper?: "quiz" | "exam"; page?: "certificates" | "review" }) => void;
-                             enrol: () => void; signOut: () => void }) {
+                             enrol: () => void; signOut: () => void; mine: ReactNode }) {
   const v = p.view, next = nextLesson(v), read = v.read?.length ?? 0, all = v.course.floors.reduce((a, f) => a + f.topics.length, 0);
   return (
     <Page title="CALLOW SCHOOL">
@@ -39,10 +40,7 @@ export function Courses(p: { view: V; who: string; member: boolean; open: (to: {
           </Pressable>
         );
       })}
-      <View style={{ opacity: 0.5 }}>
-        <Sheet><Text style={{ color: INK, fontWeight: "700" }}>+ A NEW COURSE</Text>
-          <Words dim>{p.member ? "Anything you want to learn, drafted by the teacher: coming soon." : "Members can start one."}</Words></Sheet>
-      </View>
+      {p.mine}
       <View style={{ flexDirection: "row", gap: 8 }}>
         <View style={{ flex: 1 }}><Button label="CERTIFICATES" quiet onPress={() => p.open({ page: "certificates" })} /></View>
         <View style={{ flex: 1 }}><Button label="REVIEW" quiet onPress={() => p.open({ page: "review" })} /></View>
