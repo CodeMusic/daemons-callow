@@ -29,4 +29,19 @@ describe("who is learning", () => {
     expect(fetch).toHaveBeenCalledTimes(1);
     expect(await s.resume()).toMatchObject({ who: "@quiet-fern", kind: "visitor" });
   });
+  it("deletes a member's own account with the password again, then lets every token go", async () => {
+    const st = store({ site: "http://site/", name: "ash", avatar: null, tokens: { callow: "eua_c", daebook: "eua_d" } });
+    const calls: { url: string; auth?: string; body?: string }[] = [];
+    const fetch = vi.fn(async (url: string, init: { headers: Record<string, string>; body?: string }) => {
+      calls.push({ url, auth: init.headers.authorization, body: init.body });
+      if (url.endsWith("/delete-account")) return JSON.parse(init.body!).password === "right" ? { status: 200, json: async () => ({ ok: true }) } : { status: 401, json: async () => ({ error: "That password doesn't match." }) };
+      return { status: 401, json: async () => ({}) };
+    });
+    const s = new Sessions(st, fetch);
+    await expect(s.deleteAccount("wrong")).rejects.toThrow(/doesn't match/);
+    expect(st.now().tokens.callow).toBe("eua_c");
+    await s.deleteAccount("right");
+    expect(calls.find((c) => c.url.endsWith("/delete-account") && c.body?.includes("right"))).toMatchObject({ url: "http://site/api/apps/delete-account", auth: "Bearer eua_c" });
+    expect(st.now()).toBeNull();
+  });
 });

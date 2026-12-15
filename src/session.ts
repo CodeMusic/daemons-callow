@@ -37,4 +37,18 @@ export class Sessions {
     return { site: new Site(site, { kind: "visitor", token: v.token }, this.fetch), who: `@${v.handle}`, kind: "visitor" };
   }
   signOut() { return this.signin.signOutAll(); }
+  /** DELETE MY ACCOUNT (the user, 2026-12-15; App Review 5.1.1(v)): a member's own, with the password again. The site
+   *  deletes the account, its courses and certificates; then every app's token here is let go. Never the lead's (the site
+   *  refuses). Moves into daemons-kit's OneSignIn with its next tag, for every app. */
+  async deleteAccount(password: string): Promise<void> {
+    const k = await this.signin.kept(), token = k?.tokens.callow;
+    if (!k || !token) throw new Error("Sign in first.");
+    const r = await this.fetch(`${k.site.replace(/\/+$/, "")}/api/apps/delete-account`, { method: "POST",
+      headers: { "content-type": "application/json", authorization: `Bearer ${token}` }, body: JSON.stringify({ password }) });
+    if (r.status !== 200) {
+      const j = (await r.json().catch(() => ({}))) as { error?: string };
+      throw new Error(j.error ?? `The site answered ${r.status}.`);
+    }
+    await this.signin.signOutAll();
+  }
 }
