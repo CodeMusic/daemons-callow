@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.codemusic.callow",
       "appleTeamId": "DR37K85CJL",
       "supportsTablet": false,
-      "buildNumber": "1",
+      "buildNumber": "4",
       "entitlements": {
         "keychain-access-groups": ["$(AppIdentifierPrefix)com.codemusic.daemons"]
       },
@@ -34,6 +34,7 @@
       }
     },
     "plugins": [
+      "./plugins/withScenes",
       ["expo-secure-store", { "faceIDPermission": false }],
       ["expo-splash-screen", { "image": "./assets/splash.png", "imageWidth": 160, "backgroundColor": "#23332b" }]
     ]
