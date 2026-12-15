@@ -89,6 +89,7 @@ export default function App() {
       page = <Courses view={view} who={s.who} member={s.kind === "member"}
         enrol={() => act(() => s.site.enrol(), setView)}
         signOut={() => act(() => sessions.signOut(), () => { setSession(null); setView(null); })}
+        privacy={s.site.privacyUrl()}
         deleteAccount={(pw) => act(() => sessions.deleteAccount(pw), () => { setSession(null); setView(null); })}
         open={(to) => {
           if (to.lesson) return void openLesson(to.lesson);

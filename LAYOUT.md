@@ -13,4 +13,5 @@
 | `docs/` | How to put a build on TestFlight |
 | `.github/workflows/` | CI: typecheck and tests |
 | `app.json` | Expo's config: bundle id, the shared keychain group, privacy |
+| `plugins/withScenes.js` | the Expo config plugin that gives iOS 27 its scene life cycle (the companion's own, copied unchanged) |
 | `CLAUDE.md`, `README.md`, `LAYOUT.md` | The agreement, the front page, this map |
