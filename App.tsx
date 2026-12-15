@@ -89,6 +89,7 @@ export default function App() {
       page = <Courses view={view} who={s.who} member={s.kind === "member"}
         enrol={() => act(() => s.site.enrol(), setView)}
         signOut={() => act(() => sessions.signOut(), () => { setSession(null); setView(null); })}
+        deleteAccount={(pw) => act(() => sessions.deleteAccount(pw), () => { setSession(null); setView(null); })}
         open={(to) => {
           if (to.lesson) return void openLesson(to.lesson);
           if (to.floor) return void act(() => s.site.lesson(`${to.floor![0]}.1`), (l) => setScreen({ at: "floor", floor: to.floor!, placard: l.placard }));

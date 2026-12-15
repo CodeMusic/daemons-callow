@@ -1,13 +1,18 @@
 // COURSES: the house course and where you are in it, the member's own courses and A NEW COURSE (stage 4), the
-// certificate, REVIEW, and the MORE DAEMONS APPS row.
-import type { ReactNode } from "react";
-import { Pressable, Text, View } from "react-native";
+// certificate, REVIEW, the MORE DAEMONS APPS row, and a member's DELETE MY ACCOUNT (the password again).
+import { useState, type ReactNode } from "react";
+import { Alert, Pressable, Text, TextInput, View } from "react-native";
 import { Daemon, MoreApps, Sheet } from "@daemons/kit/components";
 import { floorRead, nextLesson, type View as V } from "../site";
 import { Button, DIM, INK, Page, Words } from "./ui";
 
 export function Courses(p: { view: V; who: string; member: boolean; open: (to: { floor?: string; lesson?: string; paper?: "quiz" | "exam"; page?: "certificates" | "review" }) => void;
-                             enrol: () => void; signOut: () => void; mine: ReactNode }) {
+                             enrol: () => void; signOut: () => void; deleteAccount: (password: string) => void; mine: ReactNode }) {
+  const [deleting, setDeleting] = useState(false), [password, setPassword] = useState("");
+  const confirm = () => password && Alert.alert("Delete your account?", "Your account, courses and certificates are taken down, in every daemon app. This cannot be undone.", [
+    { text: "Keep it", style: "cancel" },
+    { text: "Delete it", style: "destructive", onPress: () => { p.deleteAccount(password); setPassword(""); setDeleting(false); } },
+  ]);
   const v = p.view, next = nextLesson(v), read = v.read?.length ?? 0, all = v.course.floors.reduce((a, f) => a + f.topics.length, 0);
   return (
     <Page title="CALLOW SCHOOL">
@@ -48,6 +53,14 @@ export function Courses(p: { view: V; who: string; member: boolean; open: (to: {
       <MoreApps here="callow" />
       <Words dim>Signed in as {p.who}.</Words>
       <Button label="SIGN OUT OF EVERY APP" quiet onPress={p.signOut} />
+      {p.member && <Button label="DELETE MY ACCOUNT" quiet onPress={() => setDeleting(!deleting)} />}
+      {deleting && (
+        <View style={{ gap: 8 }}>
+          <TextInput style={{ borderWidth: 1, borderRadius: 8, padding: 12, color: INK, backgroundColor: "#fffdf6" }} placeholder="your password"
+                     secureTextEntry textContentType="password" value={password} onChangeText={setPassword} />
+          <Button label="Delete my account" disabled={!password} onPress={confirm} />
+        </View>
+      )}
     </Page>
   );
 }
