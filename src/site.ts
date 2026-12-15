@@ -27,6 +27,8 @@ export class Refused extends Error { constructor(message: string, readonly statu
 
 export class Site {
   constructor(readonly base: string, private readonly learner: Learner, private readonly fetch: Fetch) {}
+  /** PRIVACY (the daemon apps 8.2; App Review 5.1.1(i)): the site's own page, what it keeps and who to write to */
+  privacyUrl() { return `${this.base.replace(/\/+$/, "")}/privacy`; }
 
   private headers(json: boolean): Record<string, string> {
     const h: Record<string, string> = json ? { "content-type": "application/json" } : {};

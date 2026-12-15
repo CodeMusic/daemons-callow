@@ -51,4 +51,7 @@ describe("the site, the only door", () => {
     expect(floorRead(view, "1")).toEqual({ read: 1, of: 2 });
     expect(floorRead(view, "9")).toEqual({ read: 0, of: 0 });
   });
+  it("points PRIVACY at the site's own page", () => {
+    expect(new Site("http://site/", { kind: "visitor", token: "v1" }, async () => { throw new Error("no call"); }).privacyUrl()).toBe("http://site/privacy");
+  });
 });

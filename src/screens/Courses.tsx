@@ -1,13 +1,13 @@
 // COURSES: the house course and where you are in it, the member's own courses and A NEW COURSE (stage 4), the
 // certificate, REVIEW, the MORE DAEMONS APPS row, and a member's DELETE MY ACCOUNT (the password again).
 import { useState, type ReactNode } from "react";
-import { Alert, Pressable, Text, TextInput, View } from "react-native";
+import { Alert, Linking, Pressable, Text, TextInput, View } from "react-native";
 import { Daemon, MoreApps, Sheet } from "@daemons/kit/components";
 import { floorRead, nextLesson, type View as V } from "../site";
 import { Button, DIM, INK, Page, Words } from "./ui";
 
 export function Courses(p: { view: V; who: string; member: boolean; open: (to: { floor?: string; lesson?: string; paper?: "quiz" | "exam"; page?: "certificates" | "review" }) => void;
-                             enrol: () => void; signOut: () => void; deleteAccount: (password: string) => void; mine: ReactNode }) {
+                             enrol: () => void; signOut: () => void; deleteAccount: (password: string) => void; privacy: string; mine: ReactNode }) {
   const [deleting, setDeleting] = useState(false), [password, setPassword] = useState("");
   const confirm = () => password && Alert.alert("Delete your account?", "Your account, courses and certificates are taken down, in every daemon app. This cannot be undone.", [
     { text: "Keep it", style: "cancel" },
@@ -52,6 +52,7 @@ export function Courses(p: { view: V; who: string; member: boolean; open: (to: {
       </View>
       <MoreApps here="callow" />
       <Words dim>Signed in as {p.who}.</Words>
+      <Button label="PRIVACY, AND WHO TO WRITE TO" quiet onPress={() => { void Linking.openURL(p.privacy); }} />
       <Button label="SIGN OUT OF EVERY APP" quiet onPress={p.signOut} />
       {p.member && <Button label="DELETE MY ACCOUNT" quiet onPress={() => setDeleting(!deleting)} />}
       {deleting && (
