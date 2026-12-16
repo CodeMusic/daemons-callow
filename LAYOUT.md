@@ -11,6 +11,7 @@
 | `test/` | vitest, run in Node: no phone needed |
 | `assets/` | The icon and the splash, drawn from PERIHELION's sprite (DRAFT) |
 | `docs/` | How to put a build on TestFlight |
+| `.claude/skills/` | skills a Claude Code session here can use: `handoff/`, how to write or receive a work handoff |
 | `.github/workflows/` | CI: typecheck and tests |
 | `app.json` | Expo's config: bundle id, the shared keychain group, privacy |
 | `plugins/withScenes.js` | the Expo config plugin that gives iOS 27 its scene life cycle (the companion's own, copied unchanged) |
