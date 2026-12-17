@@ -11,7 +11,7 @@ export type Course = {
   certificate?: Certificate | null;
 };
 export type BoardLesson = { placard: string; objectives: string[]; board: string[]; book: string[]; spotlight: string; source: boolean;
-                            tryit: string; closer: string; predict: string; see: string };
+                            tryit: string; closer: string; predict: string; see: string; diagram?: unknown };   // diagram: checked by diagram.ts
 export type Written = { id: string; title: string; writing: boolean; lesson: BoardLesson | null };
 export type PaperQ = { n: number; kind: "choice"; text: string; choices: string[] } | { n: number; kind: "short"; text: string };
 export type CoursePaper = { id: string; title: string; writing: boolean; questions: PaperQ[] };
