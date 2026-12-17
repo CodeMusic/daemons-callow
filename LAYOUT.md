@@ -6,6 +6,7 @@
 | `src/site.ts` | The house's site, the only door: `/api/school` as a member or a visitor |
 | `src/session.ts` | Who is learning: the one sign-in (daemons-kit) or DAEBOOK's visitor |
 | `src/course.ts` | A member's own course (stage 4): the site's course routes, what comes next, asking again while the teacher works, a paper handed in |
+| `src/diagram.ts` | A lesson's diagram (five shapes the teacher names), checked and worked out into the rows the screen draws |
 | `src/book.ts` | THE BOOK's small markdown, read into blocks without React |
 | `src/screens/` | The screens; they lay out what `src/` works out |
 | `test/` | vitest, run in Node: no phone needed |
