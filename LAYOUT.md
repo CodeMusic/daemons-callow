@@ -10,7 +10,7 @@
 | `src/book.ts` | THE BOOK's small markdown, read into blocks without React |
 | `src/screens/` | The screens; they lay out what `src/` works out |
 | `test/` | vitest, run in Node: no phone needed |
-| `assets/` | The icon and the splash, drawn from PERIHELION's sprite (DRAFT) |
+| `assets/` | The icon (THE SCHOLAR at the board) and the splash (the Owl alone), from DAEMONS `gfx/apps/` (`tools/gencallowicon.py`, DRAFT) |
 | `docs/` | How to put a build on TestFlight |
 | `.claude/skills/` | skills a Claude Code session here can use: `handoff/`, how to write or receive a work handoff |
 | `.github/workflows/` | CI: typecheck and tests |

@@ -4,8 +4,10 @@ import type { Certificate, Site } from "./site";
 
 export type CourseLesson = { id: string; title: string; edited: boolean; written: boolean; done: boolean };
 export type CourseModule = { id: string; title: string; edited: boolean; done: boolean; quizAfter: boolean; examAfter: boolean; lessons: CourseLesson[] };
+/** the teacher as a learner meets it (the CALLOW SCHOOL design, 2026-12-20; the site's faculty.ts): who it is, never its mood */
+export type TeacherCard = { nature: { word: string; pips: number }[]; teaches: string; faculty: { discipline: string; strength: number }[] };
 export type Course = {
-  id: string; subject: string; teacher: { id: number; name: string }; asking: boolean; error: string | null; done: boolean;
+  id: string; subject: string; teacher: { id: number; name: string; card?: TeacherCard | null }; asking: boolean; error: string | null; done: boolean;
   modules: CourseModule[]; proposals: { id: string; title: string; module: string }[];
   quiz: { id: string; mark: number | null }[]; exam: { id: string; mark: number | null }[];
   certificate?: Certificate | null;
@@ -60,3 +62,18 @@ export function handIn(p: CoursePaper, given: Record<number, number | string | u
   }
   return out;
 }
+
+// ---- the teacher, read at a glance (the CALLOW SCHOOL design, 2026-12-20) -------------------------------------------
+const pips = (n: number, most: number) => "●".repeat(n) + "○".repeat(Math.max(0, most - n));
+/** its NATURE in words (a pip is two points), how it teaches, and what it loves to teach (FACULTY), each a line or null */
+export function teacherLines(card: TeacherCard | null | undefined): { nature: string | null; teaches: string | null; loves: string | null } {
+  if (!card) return { nature: null, teaches: null, loves: null };
+  return {
+    nature: card.nature.length ? card.nature.map((x) => `${x.word} ${pips(x.pips, 5)}`).join("  ") : null,
+    teaches: card.teaches || null,
+    loves: card.faculty.length ? `Loves teaching: ${card.faculty.map((f) => `${f.discipline} ${pips(f.strength, 3)}`).join("  ")}` : null,   // DRAFT
+  };
+}
+/** THE SCHOLAR proctors every final exam, as the Owl does at the front of the game's exam room (DRAFT) */
+export const PROCTOR = "Proctored by THE SCHOLAR.";
+export const proctored = (title: string) => /FINAL EXAM/i.test(title);

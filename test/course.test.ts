@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { courseApi, courseNext, handIn, pollAfter, type Course, type CoursePaper } from "../src/course";
+import { courseApi, courseNext, handIn, pollAfter, proctored, teacherLines, type Course, type CoursePaper } from "../src/course";
 import { Site } from "../src/site";
 
 const lesson = (id: string, done = false) => ({ id, title: id, edited: false, written: false, done });
@@ -38,5 +38,18 @@ describe("a course of one's own", () => {
     expect(calls[0].url).toBe("http://site/api/school");
     expect(JSON.parse(calls[0].init.body!)).toEqual({ do: "ask-teacher", module: "m1", said: "Why?" });
     expect(calls[0].init.headers.authorization).toBe("Bearer eua_1");
+  });
+});
+
+describe("the teacher at a glance, and THE SCHOLAR (the CALLOW SCHOOL design, 2026-12-20)", () => {
+  it("reads the card into lines, and nothing where the site sent none", () => {
+    const l = teacherLines({ nature: [{ word: "EXPLORE", pips: 3 }], teaches: "Teaches out loud.", faculty: [{ discipline: "LANGUAGE", strength: 2 }] });
+    expect(l).toEqual({ nature: "EXPLORE ●●●○○", teaches: "Teaches out loud.", loves: "Loves teaching: LANGUAGE ●●○" });
+    expect(teacherLines(null)).toEqual({ nature: null, teaches: null, loves: null });
+    expect(teacherLines({ nature: [], teaches: "", faculty: [] })).toEqual({ nature: null, teaches: null, loves: null });
+  });
+  it("proctors the final exam, not the quiz", () => {
+    expect(proctored("FINAL EXAM")).toBe(true);
+    expect(proctored("MIDWAY QUIZ")).toBe(false);
   });
 });

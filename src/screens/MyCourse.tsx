@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput, View } from "react-native";
 import { Daemon, Sheet } from "@daemons/kit/components";
-import { courseNext, type Course } from "../course";
+import { courseNext, teacherLines, type Course } from "../course";
 import { Button, DIM, INK, Page, PAPER, Words } from "./ui";
 
 export type CourseAct = {
@@ -28,7 +28,7 @@ function Editable({ title, edited, onSave, bold }: { title: string; edited: bool
 }
 
 export function MyCourse(p: { course: Course; back: () => void; act: CourseAct }) {
-  const c = p.course, next = courseNext(c);
+  const c = p.course, next = courseNext(c), who = teacherLines(c.teacher.card);
   return (
     <Page title={c.subject.toUpperCase()} back={p.back}>
       <Sheet>
@@ -36,6 +36,9 @@ export function MyCourse(p: { course: Course; back: () => void; act: CourseAct }
           <Daemon id={c.teacher.id} size={56} named={false} mood={c.asking ? "wow" : "glad"} />
           <View style={{ flex: 1 }}>
             <Words>Taught by {c.teacher.name}.</Words>
+            {who.nature && <Text style={{ color: INK, fontSize: 12, letterSpacing: 1 }}>{who.nature}</Text>}
+            {who.teaches && <Words dim>{who.teaches}</Words>}
+            {who.loves && <Text style={{ color: DIM, fontSize: 12 }}>{who.loves}</Text>}
             <Pressable accessibilityRole="button" onPress={p.act.another}><Text style={{ color: DIM, textDecorationLine: "underline" }}>Ask for another teacher</Text></Pressable>
           </View>
         </View>
