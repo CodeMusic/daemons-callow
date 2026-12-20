@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Pressable, Text, TextInput } from "react-native";
 import { Sheet } from "@daemons/kit/components";
-import { handIn, type CourseMarked, type CoursePaper as P } from "../course";
+import { handIn, PROCTOR, proctored, type CourseMarked, type CoursePaper as P } from "../course";
 import { LETTERS } from "./Paper";
 import { Button, DIM, INK, Page, PAPER, Words } from "./ui";
 
@@ -29,6 +29,7 @@ export function CoursePaper(p: { paper: P; teacher: string; busy: boolean; back:
           )}
         </Sheet>
       ))}
+      {proctored(p.paper.title) && <Words dim>{PROCTOR}</Words>}
       <Words dim>Choices are marked by the school; a short answer by {p.teacher}, against its key.</Words>
       <Button label="HAND IN" disabled={p.busy} onPress={() => p.handIn(handIn(p.paper, given))} />
     </Page>

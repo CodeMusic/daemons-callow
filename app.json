@@ -12,7 +12,7 @@
       "bundleIdentifier": "com.codemusic.callow",
       "appleTeamId": "DR37K85CJL",
       "supportsTablet": true,
-      "buildNumber": "7",
+      "buildNumber": "8",
       "entitlements": {
         "keychain-access-groups": ["$(AppIdentifierPrefix)com.codemusic.daemons"]
       },

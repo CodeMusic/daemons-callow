@@ -5,6 +5,7 @@ import { Pressable, Text, View } from "react-native";
 import { Sheet } from "@daemons/kit/components";
 import type { Paper as P } from "../site";
 import { Button, DIM, INK, Page, PAPER, Words } from "./ui";
+import { PROCTOR } from "../course";
 
 export const LETTERS = ["A", "B", "C", "D"];
 
@@ -15,6 +16,7 @@ export function Paper(p: { paper: P; exam: boolean; back: () => void; handIn: (a
     <Page title={p.paper.title} back={p.back}>
       <Words dim>{p.exam ? "The final exam. Mark: correct answers out of the paper's, 80 (B-) or better gives the certificate. The teacher's chat is closed until you hand it in."
                          : "The midway quiz: five questions to see where you are. It never counts on the certificate."}</Words>
+      {p.exam && <Words dim>{PROCTOR}</Words>}
       {p.paper.questions.map((q, n) => (
         <Sheet key={q.id}>
           <Text style={{ color: DIM, fontSize: 12, letterSpacing: 1 }}>{n + 1}. {q.section} · {q.title.toUpperCase()}</Text>
